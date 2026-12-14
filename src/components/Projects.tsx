@@ -6,7 +6,7 @@ import type { Language } from '../translations';
 //  1. "Featured": the strongest work, each one as a big retro window with everything visible.
 //  2. "Directory": everything else as a compact DIR-style listing; each row opens in place.
 
-const FEATURED = ['swaap-media', 'kandido', 'tfg', 'gatepass', 'presupuestos'];
+const FEATURED = ['swaap-webs', 'kandido', 'tfg', 'gatepass', 'presupuestos'];
 
 const COPY = {
   es: {
@@ -40,7 +40,7 @@ const COPY = {
 } as const;
 
 type Kind = 'personal' | 'mobile' | 'additional';
-type Link = { type: string; url: string };
+type Link = { type: string; url: string; label?: string };
 interface Item {
   id: string;
   name: string;
@@ -94,7 +94,7 @@ function LinkButtons({ links, t, big = false }: { links: Link[]; t: any; big?: b
               : 'border-primary/60 text-primary hover:border-primary hover:bg-primary/10'
           }`}
         >
-          {label(l.type)} <ArrowUpRight className="w-4 h-4" />
+          {l.label ?? label(l.type)} <ArrowUpRight className="w-4 h-4" />
         </a>
       ))}
     </div>

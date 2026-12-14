@@ -20,17 +20,25 @@ export interface Project {
   desc: L;
   points: LList;
   tech: string[];
-  links?: { type: LinkType; url: string }[];
+  links?: { type: LinkType; url: string; label?: string }[];
   creds?: { user: string; pass: string };
 }
 
 export const ownProjects: Project[] = [
   {
-    id: 'swaap-media', title: 'SWAAP Media', year: '2026', image: '/projects/swaap-media.jpg',
-    desc: { es: 'Web de SWAAP Media, agencia de producción audiovisual: vídeo, fotografía y contenido digital para deporte, eventos y marcas.', en: 'Website for SWAAP Media, a media production agency: video, photography and digital content for sports, events and brands.' },
-    points: { es: ['Diseño y desarrollo completo de la web', 'Portfolio audiovisual de fútbol, fútbol americano y otros deportes', 'Optimizada para móvil y carga rápida de vídeo'], en: ['Full website design and development', 'Media portfolio for soccer, American football and other sports', 'Mobile-first and optimized for fast video loading'] },
-    tech: ['Web design', 'Video', 'Photography'],
-    links: [{ type: 'demo', url: 'https://swaapmedia.com' }],
+    id: 'swaap-webs', title: 'Webs SWAAP', year: '2026', image: '/projects/swaap-media.jpg',
+    desc: { es: 'Cuatro webs que he diseñado y desarrollado para las marcas de SWAAP: producción audiovisual, agencia digital, portal deportivo y logística.', en: 'Four websites I designed and built for the SWAAP brands: media production, digital agency, sports portal and logistics.' },
+    points: {
+      es: ['SWAAP Media: portfolio audiovisual optimizado para vídeo y móvil', 'SWAAP Digital: web corporativa orientada a conversión, con SEO', 'SWAAP Sports: portal de fútbol con marcadores en tiempo real', 'SWAAP Logistics: mapas interactivos, rutas y telemetría de flota'],
+      en: ['SWAAP Media: media portfolio optimized for video and mobile', 'SWAAP Digital: conversion-focused corporate site with SEO', 'SWAAP Sports: soccer portal with real-time scores', 'SWAAP Logistics: interactive maps, routing and fleet telemetry'],
+    },
+    tech: ['React', 'Tailwind CSS', 'Node.js', 'Web design'],
+    links: [
+      { type: 'demo', url: 'https://swaapmedia.com', label: 'SWAAP MEDIA' },
+      { type: 'demo', url: 'https://swaapdigital.com/', label: 'SWAAP DIGITAL' },
+      { type: 'demo', url: 'https://swaapsports.com/', label: 'SWAAP SPORTS' },
+      { type: 'demo', url: 'https://swaaplogistics.com/', label: 'SWAAP LOGISTICS' },
+    ],
   },
   {
     id: 'kandido', title: 'Kandido', year: '2026', image: 'https://i.imgur.com/mGUTNHa.png',
@@ -65,34 +73,6 @@ export const ownProjects: Project[] = [
     tech: ['Web app', 'Business logic'],
     creds: { user: 'admin', pass: 'admin' },
     links: [{ type: 'demo', url: 'https://presupuestos-tau.vercel.app/' }, { type: 'repo', url: 'https://github.com/ibim4ster/PRESUPUESTOS-' }],
-  },
-  {
-    id: 'swaap-digital', title: 'SWAAP Digital', year: '2026', image: 'https://i.imgur.com/O93b7Sp.png',
-    desc: { es: 'Agencia de digitalización y desarrollo web profesional para empresas.', en: 'Digitalisation and professional web development agency for businesses.' },
-    points: { es: ['Diseño UI/UX orientado a conversión', 'SEO y rendimiento', 'Web corporativa autogestionable'], en: ['Conversion-focused UI/UX', 'SEO and performance', 'Self-managed corporate website'] },
-    tech: ['React', 'JavaScript', 'Web design'],
-    links: [{ type: 'demo', url: 'https://swaapdigital.com/' }],
-  },
-  {
-    id: 'swaap-sports', title: 'SWAAP Sports', year: '2026', image: 'https://i.imgur.com/t1BFacx.png',
-    desc: { es: 'Portal deportivo con noticias y cobertura en tiempo real de fútbol.', en: 'Sports portal with news and real-time soccer coverage.' },
-    points: { es: ['Frontend interactivo para la comunidad', 'Marcadores en tiempo real', 'Carga multimedia optimizada'], en: ['Interactive community frontend', 'Real-time scores', 'Optimized media loading'] },
-    tech: ['React', 'Tailwind CSS', 'Sports APIs'],
-    links: [{ type: 'demo', url: 'https://swaapsports.com/' }],
-  },
-  {
-    id: 'swaap-logistics', title: 'SWAAP Logistics', year: '2026', image: 'https://i.imgur.com/f7kyJjd.png',
-    desc: { es: 'Optimización de rutas y gestión de flotas para transporte terrestre.', en: 'Route optimization and fleet management for road transport.' },
-    points: { es: ['Mapas interactivos y rutas dinámicas', 'Algoritmos de asignación de carga', 'Panel de telemetría de vehículos'], en: ['Interactive maps and dynamic routing', 'Load assignment algorithms', 'Vehicle telemetry dashboard'] },
-    tech: ['React', 'Node.js', 'Google Maps API'],
-    links: [{ type: 'demo', url: 'https://swaaplogistics.com/' }],
-  },
-  {
-    id: 'portfolio', title: 'Este portfolio', year: '2026', image: 'https://i.imgur.com/g7Mhaah.png',
-    desc: { es: 'La web que estás viendo, bilingüe y con una terminal escondida.', en: "The site you're looking at — bilingual, with a hidden terminal." },
-    points: { es: ['Diseño y desarrollo propio', 'Formulario de contacto que llega al email', 'Terminal interactiva'], en: ['Designed and built from scratch', 'Contact form delivered by email', 'Interactive terminal'] },
-    tech: ['React', 'TypeScript', 'Tailwind CSS'],
-    links: [{ type: 'repo', url: 'https://github.com/ibim4ster/Portfolio' }],
   },
   {
     id: 'zombie', title: 'Zombie Wave', year: '2024',
@@ -143,19 +123,11 @@ export const jobs: Job[] = [
     points: { es: ['Soluciones de software, web, automatización e IA para proyectos independientes.'], en: ['Software, web, automation and AI solutions for independent projects.'] },
   },
   {
-    role: { es: 'Técnico y desarrollador ERP', en: 'ERP technician & developer' }, company: 'Logic Soluciones Software · Grupo Pancorbo',
-    date: { es: 'Jun 2025 — Jul 2026', en: 'Jun 2025 — Jul 2026' },
+    role: { es: 'Técnico y desarrollador ERP · empecé en prácticas y me quedé en plantilla', en: 'ERP technician & developer · started as an intern, then hired' }, company: 'Logic Soluciones Software · Grupo Pancorbo',
+    date: { es: 'Mar 2025 — Jul 2026', en: 'Mar 2025 — Jul 2026' },
     points: {
-      es: ['Formación avanzada y certificación en Sage 50, 200, Despachos y Ágora.', 'Aplicaciones web internas para automatizar procesos y subir la productividad del equipo.', 'Desarrollo de un ERP a medida y módulos personalizados en C#.', 'Informes personalizados en SQL (facturas, albaranes, pedidos).', 'Instalación, configuración y formación de ERPs y facturadores; demos a potenciales clientes.', 'Configuración de servidores Windows Server y Linux; mantenimiento de webs WordPress.', 'Implantación de control horario, cámaras de seguridad y motor de reservas.'],
-      en: ['Advanced training and certification in Sage 50, 200, Despachos and Ágora.', 'Internal web apps to automate processes and boost team productivity.', 'Custom ERP development and bespoke modules in C#.', 'Custom SQL reports (invoices, delivery notes, orders).', 'ERP and invoicing software installation, setup and training; demos for prospects.', 'Windows Server and Linux configuration; WordPress site maintenance.', 'Rolled out time-tracking, security cameras and a booking engine.'],
-    },
-  },
-  {
-    role: { es: 'Prácticas — soporte ERP', en: 'Internship — ERP support' }, company: 'Logic Soluciones Software · Grupo Pancorbo',
-    date: { es: 'Mar 2025 — Jun 2025 · 400 h', en: 'Mar 2025 — Jun 2025 · 400 h' },
-    points: {
-      es: ['Formación intensiva en Sage 50 y Ágora.', 'Instalación, configuración y formación de ERPs y facturadores.', 'Soporte técnico y atención al cliente.', 'Presupuestos, albaranes, facturas y contabilidad.'],
-      en: ['Intensive training in Sage 50 and Ágora.', 'ERP and invoicing software installation, setup and training.', 'Technical support and customer service.', 'Quotes, delivery notes, invoices and accounting.'],
+      es: ['Prácticas de 400 h (mar–jun 2025): formación intensiva en Sage 50 y Ágora, soporte y atención al cliente.', 'Formación avanzada y certificación en Sage 50, 200, Despachos y Ágora.', 'Desarrollo de un ERP a medida y módulos personalizados en C#.', 'Informes personalizados en SQL (facturas, albaranes, pedidos).', 'Aplicaciones web internas para automatizar procesos y subir la productividad del equipo.', 'Instalación, configuración y formación de ERPs y facturadores; demos a potenciales clientes.', 'Configuración de servidores Windows Server y Linux; mantenimiento de webs WordPress.', 'Implantación de control horario, cámaras de seguridad y motor de reservas.', 'Presupuestos, albaranes, facturas y contabilidad.'],
+      en: ['400-hour internship (Mar–Jun 2025): intensive Sage 50 and Ágora training, support and customer service.', 'Advanced training and certification in Sage 50, 200, Despachos and Ágora.', 'Custom ERP development and bespoke modules in C#.', 'Custom SQL reports (invoices, delivery notes, orders).', 'Internal web apps to automate processes and boost team productivity.', 'ERP and invoicing software installation, setup and training; demos for prospects.', 'Windows Server and Linux configuration; WordPress site maintenance.', 'Rolled out time-tracking, security cameras and a booking engine.', 'Quotes, delivery notes, invoices and accounting.'],
     },
   },
   {

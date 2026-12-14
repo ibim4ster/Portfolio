@@ -6,8 +6,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { translations, Language } from './translations';
 import { Cpu, ShieldCheck, Calculator, Orbit, Fingerprint, ReceiptEuro, Linkedin, Github, Mail, Phone, Code2, Database, Wrench, Palette, Menu, X, Smartphone, Briefcase, Gamepad2, LineChart, FolderSync, Volume2, Calendar, MessageSquare, Send, BrainCircuit, Download } from 'lucide-react';
-import { FaJava, FaDatabase, FaCashRegister, FaVideo, FaPhotoVideo, FaAws } from 'react-icons/fa';
-import { SiPython, SiPhp, SiHtml5, SiVirtualbox, SiVmware, SiGit, SiAndroidstudio, SiIntellijidea, SiCanva, SiDavinciresolve, SiCss, SiJavascript, SiMongodb, SiVegas, SiSage, SiAgora, SiFlutter, SiAngular, SiRaspberrypi, SiGo, SiCplusplus, SiUnrealengine, SiUnity, SiReact } from 'react-icons/si';
+import { FaJava, FaDatabase, FaCashRegister, FaVideo, FaPhotoVideo, FaAws, FaWindows } from 'react-icons/fa';
+import { SiPython, SiPhp, SiHtml5, SiVirtualbox, SiVmware, SiGit, SiAndroidstudio, SiIntellijidea, SiCanva, SiDavinciresolve, SiCss, SiJavascript, SiMongodb, SiVegas, SiSage, SiAgora, SiFlutter, SiAngular, SiRaspberrypi, SiGo, SiCplusplus, SiUnrealengine, SiUnity, SiReact, SiTypescript, SiNodedotjs, SiTailwindcss, SiMysql, SiLinux, SiWordpress } from 'react-icons/si';
 import { BsFiletypeXml } from 'react-icons/bs';
 import { TbChartLine, TbBrandCSharp, TbBrandAdobePremier } from 'react-icons/tb';
 import { DiMsqlServer, DiVisualstudio, DiPhotoshop } from 'react-icons/di';
@@ -18,21 +18,14 @@ type SectionId = typeof NAV[number];
 
 const UI = {
   es: {
-    menuTitle: 'IGF-OS · MENÚ PRINCIPAL',
-    menuHint: 'Elige por dónde empezar · o pulsa su número en el teclado',
     routesTitle: '¿QUÉ BUSCAS?',
+    cvWho: 'Solo quiero tu currículum',
     routes: [
       { who: 'Busco a alguien para mi empresa', go: 'experience', cta: 'Ver experiencia' },
       { who: 'Necesito una web, app, ERP o vídeo', go: 'projects', cta: 'Ver proyectos' },
+      { who: 'Quiero saber quién eres', go: 'about', cta: 'Sobre mí' },
       { who: 'Quiero hablar contigo', go: 'contact', cta: 'Escribirme' },
     ],
-    files: {
-      about: ['SOBRE_MI.TXT', 'Quién soy, estudios y certificación'],
-      skills: ['HABILIDADES.SYS', 'Con qué trabajo'],
-      experience: ['EXPERIENCIA.LOG', 'Dónde he trabajado'],
-      projects: ['PROYECTOS.EXE', 'Lo que he construido'],
-      contact: ['CONTACTO.CFG', 'Escríbeme un mensaje'],
-    },
     paths: { home: 'INICIO', about: 'SOBRE_MI', skills: 'HABILIDADES', experience: 'EXPERIENCIA', projects: 'PROYECTOS', contact: 'CONTACTO' },
     subs: {
       about: 'Quién soy, qué he estudiado y qué certificaciones tengo.',
@@ -40,25 +33,17 @@ const UI = {
       experience: 'Dónde he trabajado y qué hacía en cada sitio, de lo más reciente a lo más antiguo.',
       projects: 'Primero lo más importante, en grande. Debajo, todo lo demás en una lista que puedes abrir.',
     },
-    keys: 'TECLAS',
     read: 'LEÍDO',
   },
   en: {
-    menuTitle: 'IGF-OS · MAIN MENU',
-    menuHint: 'Pick where to start · or press its number on your keyboard',
     routesTitle: 'WHAT ARE YOU LOOKING FOR?',
+    cvWho: 'I just want your CV',
     routes: [
       { who: "I'm hiring for my company", go: 'experience', cta: 'See experience' },
       { who: 'I need a website, app, ERP or video', go: 'projects', cta: 'See projects' },
+      { who: 'I want to know who you are', go: 'about', cta: 'About me' },
       { who: 'I just want to talk', go: 'contact', cta: 'Message me' },
     ],
-    files: {
-      about: ['ABOUT_ME.TXT', 'Who I am, studies and certification'],
-      skills: ['SKILLS.SYS', 'What I work with'],
-      experience: ['EXPERIENCE.LOG', "Where I've worked"],
-      projects: ['PROJECTS.EXE', "What I've built"],
-      contact: ['CONTACT.CFG', 'Send me a message'],
-    },
     paths: { home: 'HOME', about: 'ABOUT_ME', skills: 'SKILLS', experience: 'EXPERIENCE', projects: 'PROJECTS', contact: 'CONTACT' },
     subs: {
       about: "Who I am, what I've studied and which certifications I hold.",
@@ -66,7 +51,6 @@ const UI = {
       experience: "Where I've worked and what I did there, newest first.",
       projects: 'The most important work first, in full. Below it, everything else in a list you can open.',
     },
-    keys: 'KEYS',
     read: 'READ',
   },
 } as const;
@@ -78,7 +62,7 @@ function SectionHead({ idx, path, title, sub, className = '' }: { idx: number; p
         <span className="bg-primary text-bg font-bold px-2 py-0.5">{String(idx).padStart(2, '0')}/05</span>
         <span>C:\IBAI\{path}&gt;<span className="animate-pulse">_</span></span>
       </div>
-      <h2 className="font-sans text-3xl md:text-6xl font-bold text-white uppercase glitch-text" data-text={title}>{title}</h2>
+      <h2 className="font-sans text-3xl md:text-6xl font-bold text-white uppercase">{title}</h2>
       {sub && <p className="font-mono text-gray-300 text-sm md:text-lg mt-4 max-w-3xl">{sub}</p>}
     </div>
   );
@@ -110,7 +94,6 @@ export default function App() {
   
   const t = translations[lang];
   const ui = UI[lang];
-  const projectCount = Object.values(t.projects.categories).reduce((n, c: any) => n + c.items.length, 0);
   const fullText = t.boot.init;
 
   // Dynamic document title & Back to top visibility
@@ -359,6 +342,9 @@ export default function App() {
         { name: 'HTML', icon: SiHtml5 },
         { name: 'CSS', icon: SiCss },
         { name: 'JavaScript', icon: SiJavascript },
+        { name: 'TypeScript', icon: SiTypescript },
+        { name: 'Node.js', icon: SiNodedotjs },
+        { name: 'Tailwind', icon: SiTailwindcss },
         { name: 'React', icon: SiReact },
         { name: 'Angular', icon: SiAngular },
         { name: 'Flutter', icon: SiFlutter },
@@ -375,7 +361,8 @@ export default function App() {
       skills: [
         { name: 'Sage', icon: SiSage },
         { name: 'Ágora', icon: SiAgora },
-        { name: 'SQLServer', icon: DiMsqlServer },
+        { name: 'SQL Server', icon: DiMsqlServer },
+        { name: 'MySQL', icon: SiMysql },
         { name: 'HeidiSQL', icon: FaDatabase },
         { name: 'MongoDB', icon: SiMongodb },
         { name: 'AWS', icon: FaAws },
@@ -389,11 +376,14 @@ export default function App() {
       gradient: 'from-[#FF9900] to-[#442200]',
       shadowHover: 'hover:shadow-[0_0_20px_rgba(255,153,0,0.4)] [&.mobile-active]:shadow-[0_0_20px_rgba(255,153,0,0.4)]',
       skills: [
+        { name: 'Linux', icon: SiLinux },
+        { name: 'Windows Server', icon: FaWindows },
+        { name: 'WordPress', icon: SiWordpress },
         { name: 'VirtualBox', icon: SiVirtualbox },
         { name: 'VMware', icon: SiVmware },
         { name: 'Git', icon: SiGit },
-        { name: 'Android St.', icon: SiAndroidstudio },
-        { name: 'VS', icon: DiVisualstudio },
+        { name: 'Android Studio', icon: SiAndroidstudio },
+        { name: 'Visual Studio', icon: DiVisualstudio },
         { name: 'IntelliJ', icon: SiIntellijidea },
         { name: 'Raspberry Pi', icon: SiRaspberrypi },
         { name: 'Unity', icon: SiUnity },
@@ -431,7 +421,7 @@ export default function App() {
       {/* Navigation Menu */}
       {hasAccessed && (
         <nav className="fixed top-0 left-0 right-0 z-[50] bg-bg/95 border-b border-primary/30 px-6 py-4 flex justify-between items-center">
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="text-primary font-bold font-mono text-xl tracking-widest glitch-text" data-text="IGF">IGF</button>
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="text-primary font-bold font-mono text-xl tracking-widest">IGF</button>
           
           {/* Desktop Menu & Lang */}
           <div className="hidden lg:flex items-center gap-6 xl:gap-8">
@@ -516,15 +506,6 @@ export default function App() {
               {t.nav.menu[item as keyof typeof t.nav.menu]}
             </button>
           ))}
-          <a 
-            href={t.nav.cvFile}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setIsMenuOpen(false)}
-            className="text-[var(--theme-tertiary)] hover:bg-[#FF00FF]/10 font-mono text-sm uppercase tracking-wider transition-colors py-4 px-6 text-left flex items-center gap-2 border-t border-gray-800"
-          >
-            <Download className="w-4 h-4" /> {t.nav.cvLong}
-          </a>
         </div>
       )}
 
@@ -604,55 +585,30 @@ export default function App() {
           </div>
         )}
         {hasAccessed && (
-          <div id="launcher" className="w-full max-w-6xl grid grid-cols-1 xl:grid-cols-[1.5fr_1fr] gap-6 boot-fade-in scroll-mt-24">
-            {/* Retro window: main menu */}
-            <div className="border-2 border-primary bg-bg shadow-[8px_8px_0px_var(--theme-primary)]">
-              <div className="bg-primary text-bg font-mono font-bold text-xs md:text-sm px-3 py-1.5 flex justify-between items-center">
-                <span>{ui.menuTitle}</span>
-                <span aria-hidden="true">▣ ▢ ✕</span>
-              </div>
-              <ul className="font-mono p-2 md:p-3">
-                {(['about', 'skills', 'experience', 'projects', 'contact'] as const).map((id, i) => (
-                  <li key={id}>
-                    <button
-                      onClick={() => scrollToSection(id)}
-                      className="w-full grid grid-cols-[2.2rem_1fr] md:grid-cols-[2.5rem_auto_1fr] items-center gap-x-3 text-left px-3 py-3 md:py-2.5 text-primary hover:bg-primary hover:text-bg focus:bg-primary focus:text-bg focus:outline-none transition-colors group"
-                    >
-                      <span className="font-bold">[{i + 1}]</span>
-                      <span className="font-bold text-white group-hover:text-bg group-focus:text-bg whitespace-nowrap">
-                        {ui.files[id][0]}
-                        {id === 'projects' && <span className="ml-2 text-xs opacity-70">({projectCount})</span>}
-                      </span>
-                      <span className="col-start-2 md:col-start-auto text-xs md:text-sm text-gray-400 group-hover:text-bg group-focus:text-bg">{ui.files[id][1]}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <div className="border-t border-primary/40 px-4 py-2 font-mono text-[11px] md:text-xs text-primary/70">
-                &gt; {ui.menuHint}
-              </div>
+          <div id="launcher" className="w-full max-w-6xl border-2 border-primary bg-bg shadow-[8px_8px_0px_var(--theme-primary)] boot-fade-in scroll-mt-24">
+            <div className="bg-primary text-bg font-mono font-bold text-xs md:text-sm px-3 py-1.5 flex justify-between items-center">
+              <span>{ui.routesTitle}</span>
+              <span aria-hidden="true">▣ ▢ ✕</span>
             </div>
-
-            {/* Shortcuts by visitor type */}
-            <div className="border-2 border-secondary/70 p-5 md:p-6 font-mono flex flex-col gap-3">
-              <div className="text-secondary font-bold text-sm tracking-widest mb-1">{ui.routesTitle}</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3 p-3 md:p-4 font-mono">
               {ui.routes.map((r) => (
                 <button
                   key={r.go}
                   onClick={() => scrollToSection(r.go)}
-                  className="text-left border border-secondary/40 hover:border-secondary hover:bg-secondary/10 px-4 py-3 transition-colors group"
+                  className="text-left border border-primary/40 hover:border-primary hover:bg-primary/10 px-4 py-4 transition-colors group flex flex-col justify-between gap-3"
                 >
                   <span className="block text-white text-sm md:text-base">{r.who}</span>
-                  <span className="block text-secondary text-xs mt-1 group-hover:translate-x-1 transition-transform">→ {r.cta}</span>
+                  <span className="block text-secondary text-xs font-bold group-hover:translate-x-1 transition-transform">→ {r.cta}</span>
                 </button>
               ))}
               <a
                 href={t.nav.cvFile}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 text-center bg-[var(--theme-tertiary)] text-bg font-bold px-4 py-3 hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                className="text-left bg-[var(--theme-tertiary)] text-bg px-4 py-4 hover:opacity-90 transition-opacity flex flex-col justify-between gap-3"
               >
-                <Download className="w-4 h-4" /> {t.nav.cvLong}
+                <span className="block text-sm md:text-base">{ui.cvWho}</span>
+                <span className="text-xs font-bold flex items-center gap-2"><Download className="w-4 h-4" /> {t.nav.cvLong}</span>
               </a>
             </div>
           </div>
@@ -671,7 +627,7 @@ export default function App() {
                 {t.core.bio}
               </p>
 
-              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-primary/30 border border-primary/30 mb-8 font-mono">
+              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-primary/30 border border-primary/30 mb-12 font-mono">
                 {t.core.facts.map((f) => (
                   <div key={f.k} className="bg-bg p-4">
                     <dt className="text-[10px] md:text-xs text-primary/70 tracking-widest mb-1">{f.k}</dt>
@@ -680,24 +636,6 @@ export default function App() {
                 ))}
               </dl>
 
-              <div className="flex flex-wrap gap-4 mb-12">
-                <a 
-                  href={t.nav.cvFile}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-bg bg-primary border-2 border-primary px-6 py-3 shadow-[4px_4px_0px_var(--theme-secondary)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all uppercase font-bold tracking-widest hover:bg-bg hover:text-primary flex items-center gap-2 cursor-pointer z-10"
-                  id="btn-about-cv"
-                >
-                  <Download className="w-5 h-5 animate-pulse" /> {t.nav.cvLong}
-                </a>
-                <button
-                  onClick={() => scrollToSection('contact')}
-                  className="font-mono text-secondary border-2 border-secondary px-6 py-3 hover:bg-secondary hover:text-bg transition-all uppercase font-bold tracking-widest flex items-center gap-2"
-                >
-                  <Send className="w-5 h-5" /> {t.core.contactCta}
-                </button>
-              </div>
-              
               <h3 className="font-sans text-2xl md:text-4xl font-bold text-primary mb-8 uppercase border-b-2 border-primary inline-block pb-2">{t.core.academicTitle}</h3>
               
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -755,22 +693,20 @@ export default function App() {
           <section id="skills" className="min-h-screen p-6 md:p-24 flex flex-col justify-center relative z-10 scroll-mt-20">
             <SectionHead idx={2} path={ui.paths.skills} title={t.skills.title} sub={ui.subs.skills} />
             
-            <div className="flex flex-col gap-12 mb-20">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-20">
               {skillCategories.map((cat, idx) => (
-                <div key={cat.id} className={`reveal delay-${(idx + 1) * 100}`}>
-                  <h3 className={`font-mono ${cat.color} font-bold text-xl md:text-2xl border-b border-gray-800 pb-3 mb-6 flex items-center gap-3`}>
-                    <cat.icon className="w-6 h-6" /> {cat.title}
+                <div key={cat.id} className={`reveal delay-${(idx + 1) * 100} border border-primary/30 bg-black/40 p-5 md:p-6`}>
+                  <h3 className={`font-mono ${cat.color} font-bold text-lg md:text-xl mb-4 flex items-center gap-3`}>
+                    <cat.icon className="w-5 h-5" /> {cat.title}
                   </h3>
-                  <div className="flex flex-wrap justify-center md:justify-start gap-4 sm:gap-6">
-                    {cat.skills.map((skill, sIdx) => (
-                      <div key={sIdx} className={`relative p-[2px] rounded-xl bg-gradient-to-br ${cat.gradient} group hover:scale-105 [&.mobile-active]:scale-105 transition-all duration-300 ${cat.shadowHover} auto-animate`}>
-                        <div className="w-24 h-24 sm:w-32 sm:h-32 bg-[#0a0a0a] rounded-xl flex flex-col items-center justify-center gap-2 sm:gap-3">
-                          <skill.icon className={`w-10 h-10 sm:w-12 sm:h-12 ${cat.color} group-hover:scale-110 group-[.mobile-active]:scale-110 transition-transform duration-300`} />
-                          <span className="text-[10px] sm:text-xs font-mono text-gray-300 font-bold tracking-wider">{skill.name}</span>
-                        </div>
-                      </div>
+                  <ul className="flex flex-wrap gap-2">
+                    {cat.skills.map((skill) => (
+                      <li key={skill.name} className="flex items-center gap-2 border border-white/15 bg-[#0a0a0a] px-3 py-1.5 font-mono text-xs md:text-sm text-gray-200 hover:border-white/40 transition-colors">
+                        <skill.icon className={`w-4 h-4 shrink-0 ${cat.color}`} />
+                        {skill.name}
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               ))}
             </div>
@@ -848,7 +784,7 @@ export default function App() {
                 <span className="bg-primary text-bg font-bold px-2 py-0.5">05/05</span>
                 <span>C:\IBAI\{ui.paths.contact}&gt;<span className="animate-pulse">_</span></span>
               </div>
-              <h2 className="font-sans text-3xl md:text-5xl font-bold text-white mb-8 uppercase glitch-text" data-text={lang === 'es' ? "TRANSMISIÓN DIRECTA" : "DIRECT TRANSMISSION"}>
+              <h2 className="font-sans text-3xl md:text-5xl font-bold text-white mb-8 uppercase">
                 {lang === 'es' ? "TRANSMISIÓN DIRECTA" : "DIRECT TRANSMISSION"}
               </h2>
               <p className="text-gray-400 font-mono mb-8">
@@ -978,18 +914,7 @@ export default function App() {
         <div className="hidden lg:flex fixed bottom-0 left-0 right-0 z-[45] bg-primary text-bg font-mono text-xs font-bold h-7 items-stretch select-none">
           <span className="px-3 flex items-center bg-bg text-primary">IGF-OS</span>
           <span className="px-3 flex items-center border-r border-bg/30">C:\IBAI\{ui.paths[activeSection as SectionId] ?? ui.paths.home}&gt;</span>
-          <span className="px-3 flex items-center gap-1 flex-1 min-w-0 overflow-hidden">
-            <span className="opacity-70 mr-1 hidden xl:inline">{ui.keys}:</span>
-            {NAV.map((id, i) => (
-              <button
-                key={id}
-                onClick={() => scrollToSection(id)}
-                className={`px-1.5 h-full flex items-center whitespace-nowrap hover:bg-bg hover:text-primary ${activeSection === id ? 'bg-bg/20' : ''}`}
-              >
-                <span className="bg-bg text-primary px-1 mr-1">{i}</span>{t.nav.menu[id]}
-              </button>
-            ))}
-          </span>
+          <span className="flex-1"></span>
           <span className="px-3 flex items-center gap-2 border-l border-bg/30">
             {ui.read}
             <span className="w-12 xl:w-20 h-2 border border-bg/60 relative" aria-hidden="true">
