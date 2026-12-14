@@ -110,11 +110,11 @@ export interface Job { role: L; company: string | L; date: L; points: LList; cur
 
 export const jobs: Job[] = [
   {
-    role: { es: 'Producción audiovisual y desarrollo web', en: 'Media production & web development' }, company: { es: 'SWAAP Media · New Jersey, EE. UU.', en: 'SWAAP Media · New Jersey, USA' },
+    role: { es: 'Digitalización de empresas, producción audiovisual y desarrollo web', en: 'Business digitalisation, media production & web development' }, company: { es: 'SWAAP Media & SWAAP Digital · New Jersey, EE. UU.', en: 'SWAAP Media & SWAAP Digital · New Jersey, USA' },
     date: { es: 'Ago 2026 — Actualidad', en: 'Aug 2026 — Present' }, current: true,
     points: {
-      es: ['Producción, edición de vídeo, fotografía y contenido digital para fútbol, fútbol americano y otros deportes.', 'Contenido audiovisual para eventos, marcas y proyectos más allá del deporte.', 'Diseño y desarrollo de la web de la agencia: swaapmedia.com.'],
-      en: ['Video production, editing, photography and digital content for soccer, American football and other sports.', 'Audiovisual content for events, brands and projects beyond sports.', 'Designed and developed the agency website: swaapmedia.com.'],
+      es: ['SWAAP Digital: digitalización de empresas y comercios con software a medida, webs profesionales, automatización con IA, consultoría tecnológica y redes sociales.', 'SWAAP Media: producción, edición de vídeo, fotografía y contenido digital para fútbol, fútbol americano, eventos y marcas.', 'Diseño y desarrollo de las webs de ambas marcas: swaapdigital.com y swaapmedia.com.'],
+      en: ['SWAAP Digital: digitalising businesses and shops with custom software, professional websites, AI automation, tech consulting and social media.', 'SWAAP Media: video production, editing, photography and digital content for soccer, American football, events and brands.', 'Designed and developed both brands\' websites: swaapdigital.com and swaapmedia.com.'],
     },
   },
   {

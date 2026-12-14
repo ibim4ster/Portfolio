@@ -52,7 +52,7 @@ export const translations = {
       title: "EL NÚCLEO",
       bio: "Soy desarrollador de software con mentalidad freelance y perfil versátil. Construyo ERPs, webs, apps y automatizaciones con IA, y cuando hace falta también grabo y edito el vídeo. Me gusta mucho aprender por mi cuenta, como se ve en mis proyectos personales y en los que he participado como colaborador, y me adapto rápido a nuevos entornos y retos.",
       facts: [
-        { k: "AHORA", v: "SWAAP Media + freelance" },
+        { k: "AHORA", v: "SWAAP Media + Digital" },
         { k: "BASE", v: "Oyón-Oion, Álava · remoto" },
         { k: "CERTIFICACIÓN", v: "CCP Master · ICCP" },
         { k: "ESTADO", v: "Abierto a proyectos" }
@@ -245,7 +245,7 @@ export const translations = {
       title: "THE CORE",
       bio: "I'm a software developer with a freelance mindset and a versatile profile. I build ERPs, websites, apps and AI automations, and when needed I also shoot and edit the video. I love learning on my own, as you can see in my personal projects and the ones I've contributed to, and I adapt quickly to new environments and challenges.",
       facts: [
-        { k: "NOW", v: "SWAAP Media + freelance" },
+        { k: "NOW", v: "SWAAP Media + Digital" },
         { k: "BASED IN", v: "Oyón-Oion, Spain · remote" },
         { k: "CERTIFIED", v: "CCP Master · ICCP" },
         { k: "STATUS", v: "Open to projects" }
