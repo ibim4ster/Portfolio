@@ -88,13 +88,6 @@ export const ownProjects: Project[] = [
     links: [{ type: 'demo', url: 'https://swaaplogistics.com/' }],
   },
   {
-    id: 'soccerworld', title: 'Soccer World', year: '2025', image: 'https://i.imgur.com/NG3wmEC.png',
-    desc: { es: 'Prototipo de tienda online de camisetas de fútbol de ligas y selecciones de todo el mundo.', en: 'Online store prototype for soccer shirts from leagues and national teams worldwide.' },
-    points: { es: ['Catálogo por ligas y selecciones', 'Carrito de compra', 'Totalmente responsive'], en: ['Catalogue by league and national team', 'Shopping cart', 'Fully responsive'] },
-    tech: ['HTML/CSS', 'JavaScript'],
-    links: [{ type: 'demo', url: 'https://soccerworld.vercel.app/' }],
-  },
-  {
     id: 'portfolio', title: 'Este portfolio', year: '2026', image: 'https://i.imgur.com/g7Mhaah.png',
     desc: { es: 'La web que estás viendo, bilingüe y con una terminal escondida.', en: "The site you're looking at — bilingual, with a hidden terminal." },
     points: { es: ['Diseño y desarrollo propio', 'Formulario de contacto que llega al email', 'Terminal interactiva'], en: ['Designed and built from scratch', 'Contact form delivered by email', 'Interactive terminal'] },
@@ -137,7 +130,7 @@ export interface Job { role: L; company: string | L; date: L; points: LList; cur
 
 export const jobs: Job[] = [
   {
-    role: { es: 'Producción audiovisual y desarrollo web', en: 'Media production & web development' }, company: 'SWAAP Media',
+    role: { es: 'Producción audiovisual y desarrollo web', en: 'Media production & web development' }, company: { es: 'SWAAP Media · New Jersey, EE. UU.', en: 'SWAAP Media · New Jersey, USA' },
     date: { es: 'Ago 2026 — Actualidad', en: 'Aug 2026 — Present' }, current: true,
     points: {
       es: ['Producción, edición de vídeo, fotografía y contenido digital para fútbol, fútbol americano y otros deportes.', 'Contenido audiovisual para eventos, marcas y proyectos más allá del deporte.', 'Diseño y desarrollo de la web de la agencia: swaapmedia.com.'],

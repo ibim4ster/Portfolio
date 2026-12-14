@@ -50,7 +50,7 @@ export const translations = {
     },
     core: {
       title: "EL NÚCLEO",
-      bio: "Soy desarrollador de software con mentalidad freelance y perfil versátil. Construyo ERPs, webs, apps y automatizaciones con IA, y cuando hace falta también grabo y edito el vídeo. Me adapto rápido a nuevos entornos y retos, y siempre busco aportar más valor en cada proyecto.",
+      bio: "Soy desarrollador de software con mentalidad freelance y perfil versátil. Construyo ERPs, webs, apps y automatizaciones con IA, y cuando hace falta también grabo y edito el vídeo. Me gusta mucho aprender por mi cuenta, como se ve en mis proyectos personales y en los que he participado como colaborador, y me adapto rápido a nuevos entornos y retos.",
       facts: [
         { k: "AHORA", v: "SWAAP Media + freelance" },
         { k: "BASE", v: "Oyón-Oion, Álava · remoto" },
@@ -243,7 +243,7 @@ export const translations = {
     },
     core: {
       title: "THE CORE",
-      bio: "I'm a software developer with a freelance mindset and a versatile profile. I build ERPs, websites, apps and AI automations, and when needed I also shoot and edit the video. I adapt quickly to new environments and challenges, and I always look to add more value to every project.",
+      bio: "I'm a software developer with a freelance mindset and a versatile profile. I build ERPs, websites, apps and AI automations, and when needed I also shoot and edit the video. I love learning on my own, as you can see in my personal projects and the ones I've contributed to, and I adapt quickly to new environments and challenges.",
       facts: [
         { k: "NOW", v: "SWAAP Media + freelance" },
         { k: "BASED IN", v: "Oyón-Oion, Spain · remote" },
